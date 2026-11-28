@@ -1,0 +1,124 @@
+/* ===== חלק ב': עיצוב הטופס ===== */
+
+/* 1. חוק הכוכבית */
+* {
+    box-sizing: border-box;
+}
+
+/* 2. גוף הדף (הריפוד הוחלף ל-rem בחלק ג') */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 1rem;
+}
+
+/* 3 + 4. הטופס ככרטיס וכמיכל Flexbox בטור */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+h1 {
+    margin: 0;
+    color: #2e5597;
+}
+
+/* 5. שדה ושורה */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.field > label,
+legend {
+    font-weight: bold;
+}
+
+/* 6. שדות הקלט */
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* 7. אפשרויות ו-fieldset */
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+fieldset {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+/* 8. אפקט בזמן הקלדה */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2e5597;
+    outline: none;
+}
+
+/* 9. צבע כפתורי הרדיו ותיבות הסימון */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #2e5597;
+}
+
+/* 10. הכפתור */
+button {
+    width: 100%;
+    background-color: #2e5597;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1f3d70;
+}
+
+/* ===== חלק ג': התאמה למסכים רחבים ===== */
+@media (width >= 700px) {
+    form {
+        padding: 2rem;
+    }
+
+    .row {
+        flex-direction: row;
+    }
+
+    .row .field {
+        flex: 1;
+    }
+
+    button {
+        width: auto;
+        align-self: center;
+    }
+}
