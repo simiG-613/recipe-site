@@ -1,0 +1,117 @@
+/* ===== כללי ===== */
+body {
+    font-family: Arial, sans-serif;
+    color: #333;                    /* טקסט אפור כהה */
+    background-color: #eef1f5;      /* רקע בהיר ואפרפר, כדי שהכרטיסים הלבנים יבלטו */
+}
+
+/* עטיפה בעלת רוחב קבוע */
+.container {
+    width: 900px;
+}
+
+h2 {
+    color: #1f3864;
+}
+
+.intro {
+    font-size: 20px;
+    color: #2f5597;
+}
+
+.highlight {
+    background-color: yellow;
+}
+
+/* ===== ראש הדף והתפריט ===== */
+#recipe-title {
+    color: darkred;
+    font-size: 40px;
+}
+
+#nav {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+#nav a {
+    color: #2f5597;
+    text-decoration: none;
+}
+
+#nav a:hover {
+    color: darkred;
+}
+
+/* ===== אזורי התוכן ===== */
+/* חוק אחד לכל חמשת האזורים */
+.block {
+    background-color: white;
+    width: 700px;
+    box-shadow: 0 2px 8px gray;
+}
+
+/* הכרטיס "מתרומם" כשהעכבר מעליו */
+.block:hover {
+    box-shadow: 0 6px 18px gray;
+}
+
+#main-image {
+    width: 400px;
+    box-shadow: 0 2px 8px gray;
+}
+
+#info-table {
+    width: 100%;
+}
+
+.side-image {
+    width: 200px;
+    height: 200px;
+}
+
+/* ===== רשימות וטבלה ===== */
+.ingredients-list > li:first-child {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.steps-list > li:last-child {
+    color: darkgreen;
+    font-weight: bold;
+}
+
+tbody tr:hover {
+    background-color: #dce6f5;
+}
+
+/* ===== פסאודו-אלמנטים ===== */
+.ingredients-list li::before {
+    content: "V ";
+    color: green;
+}
+
+h2::after {
+    content: " ✦";
+    color: darkorange;
+    font-size: 16px;
+}
+
+#page-footer p::before {
+    content: "© ";
+}
+
+/*
+תשובה א:
+חמשת האזורים קיבלו את אותו class="block" אבל לכל אחד יש id שונה. כדאי לכתוב סלקטור
+אחד של class, כי class נועד לשימוש חוזר על הרבה אלמנטים: חוק אחד מעצב את כולם בבת
+אחת, ואם רוצים לשנות משהו (למשל את הצבע או הצללית) משנים במקום אחד בלבד. id הוא
+ייחודי, ולכן הוא מתאים לאלמנט אחד, והייתי צריכה לכתוב חמישה חוקים זהים.
+
+תשובה ב:
+אחרי שקבעתי לתמונה גם רוחב של 200px וגם גובה של 200px, היא נמתחה והתעוותה. זה קרה
+כי התמונה המקורית אינה ריבועית, והדפדפן מכריח אותה להיכנס בדיוק לריבוע, ולכן היחס
+בין הרוחב לגובה לא נשמר. כדי למנוע את זה הייתי קובעת רק רוחב (או רק גובה), והדפדפן
+היה מחשב את המידה השנייה לבד ושומר על היחס המקורי של התמונה.
+*/
